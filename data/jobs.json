@@ -34,7 +34,7 @@
     "salary": "$90,000 - $120,000",
     "type": "Full-time",
     "createdDate": "2024-02-10T00:00:00.000Z",
-    "lastDate": "2025-12-20T23:59:59.000Z",
+    "lastDate": "2026-12-20T23:59:59.000Z",
     "status": "active",
     "reminderSent": false
   },
@@ -60,7 +60,7 @@
     "salary": "$110,000 - $140,000",
     "type": "Remote",
     "createdDate": "2024-06-12T00:00:00.000Z",
-    "lastDate": "2025-12-25T23:59:59.000Z",
+    "lastDate": "2026-12-25T23:59:59.000Z",
     "status": "active",
     "reminderSent": false
   },
