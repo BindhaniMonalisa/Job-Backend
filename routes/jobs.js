@@ -85,9 +85,16 @@ router.get("/", (req, res) => {
 router.get("/:id", (req, res) => {
   try {
     const jobId = req.params.id;
-    const job = jobs.find((j) => j.id === jobId);
-    if (!job)
+    console.log(`[GET] Fetching job with ID: ${jobId}`);
+
+    // Use loose comparison or String conversion to be safe
+    const job = jobs.find((j) => String(j.id) === String(jobId));
+
+    if (!job) {
+      console.warn(`[GET] Job not found: ${jobId}`);
       return res.status(404).json({ success: false, message: "Job not found" });
+    }
+
     res.json(job);
   } catch (error) {
     console.error("Error fetching job:", error);
