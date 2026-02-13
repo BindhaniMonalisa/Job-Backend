@@ -39,6 +39,15 @@ app.use(express.urlencoded({ extended: true }));
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 // Routes
+app.get("/", (req, res) => {
+  res.json({
+    success: true,
+    message: "Welcome to the TalentBridge API",
+    version: "1.0.0",
+    docs: "/api/health",
+  });
+});
+
 app.use("/api/jobs", jobRoutes);
 app.use("/api/apply", applicationRoutes);
 app.use("/api/admin", adminRoutes);
@@ -234,8 +243,7 @@ try {
 app.listen(PORT, () => {
   console.log(`🚀 Server running on port ${PORT}`);
   console.log(
-    `📧 Email service: ${
-      process.env.EMAIL_USER ? "Configured" : "Not configured"
+    `📧 Email service: ${process.env.EMAIL_USER ? "Configured" : "Not configured"
     }`
   );
   console.log(`🌐 Environment: ${process.env.NODE_ENV || "development"}`);
